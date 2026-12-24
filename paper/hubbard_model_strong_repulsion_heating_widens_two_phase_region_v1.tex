@@ -1,0 +1,511 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Heating Widens the Two-Phase Region of the Lightly Doped Hubbard Model at Every Fixed Strong Repulsion},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prob}{\mathbf{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\sD}{\mathsf{d}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sH}{\mathsf{H}}
+\newcommand{\sh}{\mathsf{h}}
+\newcommand{\sM}{\mathfrak{M}}
+\newcommand{\sfF}{\mathsf F}
+\newcommand{\sfM}{\mathsf M}
+\newcommand{\sfN}{\mathsf N}
+\newcommand{\sfO}{\mathsf O}
+\newcommand{\sfV}{\mathsf V}
+\newcommand{\sJ}{\mathfrak J}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\vk}{\varkappa}
+\newcommand{\DD}{\mathfrak D}
+\DeclareMathOperator{\Pay}{Pay}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\sm}{s_{\rm m}}
+\newcommand{\sP}{s_{\rm p}}
+\newcommand{\bs}{\bar s}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\sF}{\mathsf{F}}
+\newcommand{\sL}{\mathsf{L}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\dd}{\,d}
+\newcommand{\lnorm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\nn}{\boldsymbol n}
+\newcommand{\pp}{{\boldsymbol p}}
+\newcommand{\be}{\bar e}
+\newcommand{\Dq}{\mathsf D}
+\DeclareMathOperator{\Per}{Per}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cF}{\mathcal{F}}
+\title[Heating widens the two-phase region of the Hubbard model]{Heating Widens the Two-Phase Region of the Lightly Doped Hubbard Model at Every Fixed Strong Repulsion}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B26, 81V74, 82D40}
+\keywords{Hubbard model, strong repulsion, phase diagram, phase separation on heating, positive temperature, virtual pairs, spin entropy, temperature ferrons, strongly correlated electrons}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25608620}{December 24, 2026, 18:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KPJKG.TQHWK}{mathpreprints.org/KPJKG.TQHWK}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider the Hubbard model with hopping between nearest neighbors on the square and on the simple cubic lattice, close to half filling, with a large finite repulsion $U$ and at low positive temperature $T$. In a companion paper it was proved that it separates into a phase with few holes, that is, missing electrons, and a phase that is rich in holes, for every ratio of $T$ and the exchange energy $J=4/U$. The doping of the second phase is to leading order proportional to $a^{d/(d+2)}$, where $-a$ is the free energy per site of the antiferromagnet of Heisenberg. It was open how many holes there are in the first phase. Here we show that its doping is $\exp(-(D_d+o(1))\,a^{2/(d+2)}/T)$ for large $U$ and small $T$, with a constant $D_d$ that is given by a variational problem for a few free fermions. We prove this for all temperatures above $U^{-1-2/(d+2)}(\log U)^3$, up to a constant factor. For $U\to\infty$ this is far below $J$. For still lower temperatures we show that this doping is at most $\exp(-cU/(\log U)^3)$. We also describe the system at dopings that are larger than the upper end of the two-phase region by a fixed factor: there the holes are homogeneous and the spins are nearly parallel, in windows of a fixed size in units of the distance of the holes. So at a fixed large $U$ heating widens the two-phase region to leading order: its upper end is proportional to $a^{d/(d+2)}$ up to a factor $1+o(1)$, and $a$ increases with the temperature. If the doping is a bit larger than the one of the phase rich in holes at zero temperature, the system is homogeneous at the lowest temperatures, in such windows, it separates into two phases when it is heated, and at a much higher temperature the phase that is rich in holes disappears. For the $t$--$J$ model and for infinite repulsion this was shown before. For finite $U$ there is a new problem: every region without doping contains virtual pairs of an empty and a doubly occupied site. Their density is of the order $U^{-2}$, and this is much larger than the density that we want to know, unless $U$ is exponentially large in $T^{-d/(d+2)}$. We use a known unitary transformation, but stop it so late that the terms that create such pairs are smaller than the density of the holes.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KPJKG.TQHWK}{mathpreprints.org/KPJKG.TQHWK} and \href{https://github.com/david44hello/paper_hubbard-model-strong-repulsion-heating-widens-two-phase-region/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 18:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25608620}{doi:10.5281/zenodo.25608620} (latest \href{https://doi.org/10.5281/zenodo.25608619}{25608619}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hubbard-model-strong-repulsion-heating-widens-two-phase-region/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}\label{y:sec:intro}
+\subsection{The model and the question}
+Let $d=2$ or $3$, let $\Lambda=(\Z/L\Z)^d$ with $L$ even and $N=L^d$ sites, and
+\begin{equation}\label{y:eq:model}
+ H=-\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)+U\sum_xn_{x\uparrow}n_{x\downarrow} .
+\end{equation}
+The hopping amplitude is the unit of energy and temperature, and $J=4/U$. Let
+\[
+ \mathsf f_{U,T}(\delta)=-T\lim\frac1N\log\Tr_{N-h}\,e^{-H/T}\qquad(L\to\infty,\ h/N\to\delta),
+\]
+with the trace over the states with $N-h$ electrons. This is the free energy per site, a convex function of the doping $\delta$. If it is affine on an interval, the system separates at the densities inside of it into two phases with the densities at the ends. We say \emph{holes} for the missing electrons, so $\delta$ is the density of the holes. It is not the density of the empty sites, see below. Let
+\begin{equation}\label{y:eq:deltastar}
+ a(J,T)=\lim_{L\to\infty}\frac TN\log\Tr\exp\Big(\frac JT\sum_{\langle x,y\rangle}\big(\tfrac14-\boldsymbol S_x\cdot\boldsymbol S_y\big)\Big),\qquad\delta_*=\delta_*(J,T)=\mathsf c_d\,a(J,T)^{d/(d+2)},
+\end{equation}
+where the trace is over the states of $N$ spins $\frac12$, $\mathsf c_2=(2\pi)^{-1/2}$ and $\mathsf c_3=\frac52(15\pi^2)^{-2/5}$. So $-a(J,T)$ is the free energy per site of the antiferromagnet of Heisenberg, where the state with parallel spins has the energy zero, and $\frac12(J+T)\le a(J,T)\le d\,(J+T)$. In \cite{U} it is proved that for $U\ge U_\nu$ and $0<T\le T_\nu$ the function $\mathsf f_{U,T}$ is affine on $[\nu\delta_*,(1-\nu)\delta_*]$, without a condition on $T/J$. The reason for the separation is the exchange energy and the entropy of the spins, which are lost where the holes move. The number $\nu$ does not go to zero with $T$. So this leaves open how many holes there are in the phase with few holes, and at which doping the separation begins.
+
+For the $t$--$J$ model and for $U=\infty$ this was answered in \cite{W}. A hole can enter the phase with few holes only together with its own region of parallel spins, and so the density there is the one of an activated gas. \emph{In this paper we show that the same is true for the Hubbard model at large finite $U$, down to temperatures far below $J$.} At finite $U$ the ground state at half filling contains pairs of an empty and a doubly occupied site, whose density is of the order $U^{-2}$. The density of the holes in the phase with few holes is exponentially small in $T^{-d/(d+2)}$, and this is much smaller than $U^{-2}$, unless $U$ is exponentially large in $T^{-d/(d+2)}$. \emph{So in general it cannot be seen in the density of the empty sites, and every estimate must distinguish the holes from the virtual pairs with an exponentially small error.}
+
+\subsection{Results}
+Let $D_d>0$ be the number in \cite[(1.3)]{W}. It is the smallest value over $n\ge1$ of the price of a group of $n$ holes: the kinetic energy of $n$ free fermions in a region of $\R^d$, plus the volume of this region, minus $n$ times the energy of a hole in the phase that is rich in holes. (This is the simplest case. In the exact definition the direction of the spins may depend on the place, and this can only lower the energy.) For $n=1$ the region is a ball, and this gives $D_2\le3.52$ and $D_3\le6.35$. We expect equality with the values for $n=1$, but we have no proof. Let
+\begin{equation}\label{y:eq:Tmin}
+ T_{\min}(U)=C_{\rm m}\,U^{-1-\frac2{d+2}}\,(\log U)^3
+\end{equation}
+with a large number $C_{\rm m}$ that depends only on $d$. \emph{For $U\to\infty$ this is much smaller than $J=4/U$, by the factor $U^{-2/(d+2)}$ up to logarithms.}
+\begin{theorem}[The two-phase region]\label{y:thm:main}
+Let $d=2$ or $3$. There are $U_0<\infty$ and $T_0>0$ such that for $U_0\le U<\infty$ and $0<T\le T_0$ there is a largest interval $[\delta_-,\delta_+]\subset[0,1]$ that contains $\frac12\delta_*$ and on which $\mathsf f_{U,T}$ is affine. For every $0<\zeta\le1$ there are $U_\zeta\ge U_0$ and $0<T_\zeta\le T_0$, which depend only on $d$ and $\zeta$, such that for $U_\zeta\le U<\infty$ and $0<T\le T_\zeta$
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $(1-\zeta)\,\delta_*\le\delta_+\le(1+\zeta)\,\delta_*$,
+\item if $T\ge T_{\min}(U)$, then
+\[
+ \exp\Big(-\big(D_d+\zeta\big)\frac{a(J,T)^{2/(d+2)}}T\Big)\le\delta_-\le\exp\Big(-\big(D_d-\zeta\big)\frac{a(J,T)^{2/(d+2)}}T\Big) ,
+\]
+\item if $T<T_{\min}(U)$, then $0\le\delta_-\le\exp\big(-c\,U(\log U)^{-3}\big)$, where $c>0$ depends only on $d$,
+\item if $m$ is the slope of $\mathsf f_{U,T}$ on $[\delta_-,\delta_+]$, then $0\le\mathsf f_{U,T}(0)+m\,\delta-\mathsf f_{U,T}(\delta)$ for $0\le\delta\le\delta_+$, and this number is at most the upper bound for $\delta_-$ in {\rm(b)} or {\rm(c)}.
+\end{enumerate}
+\end{theorem}
+(a) is a result of \cite{U}, the rest is new. \emph{So the free energy is affine from the doping zero on, up to an exponentially small number.} At $T=0$ it is exactly affine from zero on, by \cite{N}. We do not know if the formula in (b) holds for all temperatures below $T_{\min}(U)$ too. There we do not expect that our upper bound is sharp, and a lower bound is missing, because our error is larger than the density that we expect.
+
+\emph{Above $\delta_*$.} For a cube $W$ of sites let $\#W$ be the number of its sites and $s_W$ its total spin, $\big(\sum_{x\in W}\boldsymbol S_x\big)^2=s_W(s_W+1)$. The number of the missing electrons in $W$ is $\#W$ minus the number of the electrons in $W$.
+\begin{theorem}[Homogeneous holes and nearly parallel spins]\label{y:thm:above}
+Let $d=2$ or $3$, $0<\zeta<\frac12$ and $0<\nu\le1$. There is $w_0$, and for every $w\ge w_0$ there are $\delta_0,\eta_0>0$ with the following property. Let $0<U<\infty$, $T>0$ and
+\[
+ (1+\nu)\,\delta_*(J,T)\le\delta\le\delta_0 .
+\]
+Then there is $L_0$ such that for $L\ge L_0$ and $\abs{\frac hN-\delta}\le\eta_0\,\delta$ the following holds in the equilibrium state $e^{-H/T}/\Tr_{N-h}e^{-H/T}$ with $N-h$ electrons. If $W$ is a cube whose side divides $L$ and lies between $w\,\delta^{-1/d}$ and $2w\,\delta^{-1/d}$, then with a probability of at least $1-\zeta$ the number of the missing electrons in $W$ lies between $(1-\zeta)\,\delta\,\#W$ and $(1+\zeta)\,\delta\,\#W$, and $s_W\ge(1-\zeta)\frac12\#W$.
+\end{theorem}
+\emph{Here $U$ is large and $T$ is small automatically,} because $\delta_*(J,T)\le\delta_0$.
+
+\emph{The phase diagram at a fixed large $U$.} The function $a(J,T)$ is convex in $T$ and does not decrease, since its derivative is the entropy per site of the spins. So $a(J,T)$ and $\delta_*(J,T)$ take every value above the one at $T=0$ exactly once. For $T\to0$ the density $\delta_*(J,T)$ goes to $\delta_*(J,0)=\mathsf c_d(e_0J)^{d/(d+2)}$, where $-e_0J$ is the energy per site of the ground state of the antiferromagnet with the same zero of the energy, and for $T\gg J$ it is $\mathsf c_d(T\log2)^{d/(d+2)}$ to leading order. Let $T_2(\delta,U)$ be the solution $T$ of the equation
+\begin{equation}\label{y:eq:T2}
+ D_d\,\frac{a(J,T)^{2/(d+2)}}T=\log\frac1\delta .
+\end{equation}
+There is exactly one, because the left side is $D_d\,T^{-d/(d+2)}\big(\frac{a(J,T)}T\big)^{2/(d+2)}$, and $\frac{a(J,T)}T$ decreases with $T$: the trace in \eqref{y:eq:deltastar} increases with $\frac1T$. So the left side decreases strictly from $\infty$ to $0$.
+\begin{corollary}[Heating at a fixed repulsion]\label{y:cor:diagram}
+Let $0<\nu<\frac12$. There are $U_\nu<\infty$, $T_\nu>0$ and $0<\delta_\nu<1$, which depend only on $d$ and $\nu$, such that for $U_\nu\le U<\infty$ the following holds.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For every $0<\zeta<\frac12$ there is $w_0$, and for every $w\ge w_0$ there is $\delta_1>0$, such that for $0<\delta\le\delta_1$ and all $T>0$ with $\delta_*(J,T)\le(1-\nu)\,\delta$ the holes are homogeneous and the spins are nearly parallel: the conclusions of Theorem~\ref{y:thm:above} hold with the accuracy $\zeta$ in windows of the size $w$.
+\item Let $0<\delta\le\delta_\nu$, $0<T\le T_\nu$ and $\delta_*(J,T)\ge(1+\nu)\,\delta$. If $T_{\min}(U)\le T\le(1-\nu)\,T_2(\delta,U)$, or if $T<T_{\min}(U)$ and $\delta>\exp(-c\,U(\log U)^{-3})$ with the number $c$ of Theorem~\ref{y:thm:main}{\rm(c)}, then $\delta_-<\delta<\delta_+$, and the system separates into the two phases.
+\item Let $0<\delta\le\delta_\nu$ and $T_{\min}(U)\le T\le T_\nu$. If $T\ge(1+\nu)\,T_2(\delta,U)$, then $\delta<\delta_-$. The phase that is rich in holes is absent, and every phase that is present has at most the exponentially small density $\delta_-$.
+\end{enumerate}
+\end{corollary}
+\emph{So there are two cases.} If $\delta$ is smaller than $\delta_*(J,0)$, by a fixed small part, there are two phases from the lowest temperatures on, for all $\delta$ that are not exponentially small in $U(\log U)^{-3}$, and the phase that is rich in holes disappears near $T_2(\delta,U)$. If $\delta$ is larger than $\delta_*(J,0)$, by a fixed small part, but at most $\delta_1$, then the system is homogeneous in the sense of (a) at the lowest temperatures. (So here $U$ is large depending on $\nu$, $\zeta$ and $w$.) When it is heated, it separates near the temperature $T_1$ with $\delta_*(J,T_1)=\delta$, and near $T_2(\delta,U)\gg T_1$ the phase that is rich in holes disappears. \emph{In the first case the exchange energy alone is enough for the separation. In the second case it is not enough, and the entropy of the spins has to be added.} For $T_1\gg J$ the entropy is nearly the only reason. Usually heating mixes phases. Here it is different at $T_1$, because the entropy belongs to the phase with few holes. \emph{So heating widens the two-phase region to leading order:} by Theorem~\ref{y:thm:main}(a) its upper end is $\delta_*(J,T)$ up to a factor $1+o(1)$, and $\delta_*(J,T)$ increases with $T$. We do not prove that $\delta_+$ itself increases at every temperature. For $U=\infty$ only the second case is left, see \cite[Corollary~1.3]{W}.
+\begin{proof}
+(a) is Theorem~\ref{y:thm:above} with $(1-\nu)^{-1}-1\in(0,1)$ in place of $\nu$. (b) By Theorem~\ref{y:thm:main}(a) with a small $\zeta$ we have $\delta<\delta_+$. Let $\Theta(T)$ be the left side of \eqref{y:eq:T2}. We have seen that $T^{d/(d+2)}\,\Theta(T)$ decreases with $T$. So for $T\le(1-\nu)T_2$ we have $\Theta(T)\ge(1-\nu)^{-d/(d+2)}\log\frac1\delta$, and for $T\ge(1+\nu)T_2$ we have $\Theta(T)\le(1+\nu)^{-d/(d+2)}\log\frac1\delta$. With a small $\zeta$, which depends on $d$ and $\nu$, Theorem~\ref{y:thm:main}(b) gives $\delta_-<\delta$ in the first case and $\delta<\delta_-$ in the second one. For $T<T_{\min}(U)$ we use Theorem~\ref{y:thm:main}(c). We take $U_\nu=U_\zeta$ and $T_\nu=T_\zeta$. For the remarks below we choose two more numbers. First, $\delta_\nu$ is so small that $(1+\nu)\,T_2(\delta,U)\le T_\nu$ for $\delta\le\delta_\nu$ and $U\ge U_\nu$. This is possible, because $\Theta$ is bounded at $T=T_\nu/(1+\nu)$ uniformly in $U\ge U_\nu$. Second, we may take a smaller number $c$ in Theorem~\ref{y:thm:main}(c), which depends only on $d$, such that $T_2(\delta,U)\ge2\,T_{\min}(U)$ for $\delta\ge\exp(-c\,U(\log U)^{-3})$. This is possible, because $\Theta$ is at least $c'\,U(\log U)^{-3}$ at $T=2\,T_{\min}(U)$. The last claim in (c) follows by convexity: a line that touches the graph of $\mathsf f_{U,T}$ from below at $\delta<\delta_-$ has a slope smaller than $m$, since otherwise $\mathsf f_{U,T}$ would be affine on $[\delta,\delta_+]$, and so it touches the graph only at densities of at most $\delta_-$.
+\end{proof}
+
+\subsection{What the results do not say}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item We do not compute $U_\zeta$, $T_\zeta$ and $\delta_0$. So we do not know if the results apply to a repulsion of the size that is discussed for real materials, or to temperatures that can be reached in numerical studies. Because of the factor $(\log U)^3$ the number $T_{\min}(U)$ is smaller than $J$ only if $U$ is very large.
+\item For $0<T<T_{\min}(U)$ we have only an upper bound for $\delta_-$, which we do not expect to be sharp, and no lower bound. For $T=0$ see \cite{N}.
+\item $D_d$ is known only as the minimum of a variational problem, with an upper bound.
+\item We do not say that $\mathsf f_{U,T}$ is strictly convex below $\delta_-$ and above $\delta_+$. So we do not exclude that the phase with few holes separates once more, into phases that both have at most the density $\delta_-$.
+\item The density $\delta$ counts the missing electrons. The density of the empty sites in the phase with few holes does not go to zero for $T\to0$ at a fixed $U$.
+\item We say nothing about magnetic order on the largest scales, about superconductivity, or about a Coulomb repulsion between different sites. For the last one see \cite{P,Q,T}.
+\end{enumerate}
+
+\subsection{Idea of the proof}
+\emph{The transformation.} There is a unitary operator that brings the Hubbard model into a form in which the number of the doubly occupied sites is conserved, up to an error. It is a product of $n+1$ factors, and the error is at most $(\frac23)^n$ for each site, for all $n\le cU(\log U)^{-3}$. This is a theorem of Abanin, De Roeck, Ho and Huveneers \cite{ADHH}, see \cite{L}. In \cite{U} $n$ is of the order $\log R$, where $R=(J+T)^{-1/(d+2)}$ is the typical distance of the holes in the second phase. \emph{We take $n$ of the order $1/\mathsf t$, where $\frac1{\mathsf t}=(J+T)^{2/(d+2)}/T$ is the exponent in Theorem~\ref{y:thm:main}(b), up to a factor.} Then the error is smaller than the density of the holes that we want to know. The condition $n\le cU(\log U)^{-3}$ is the condition $T\ge T_{\min}(U)$. The new Hamiltonian contains many small terms that act on large sets of sites. But each of them conserves the number of the empty sites and the number of the doubly occupied sites in its set. So the virtual pairs have disappeared, and the empty sites of the transformed state are the holes, up to thermal pairs. These are much rarer than the holes in Theorem~\ref{y:thm:main}(b), because the energy of a pair is nearly $U$.
+
+\emph{The extended $t$--$J$ model.} What is left is a $t$--$J$ model with these small additional terms. We go through the proofs in \cite{W} and show that they hold for it. \emph{The additional terms cost nothing where there are no holes,} if the zero of the energy is the exact free energy at half filling, with all these terms, and not the one of the antiferromagnet of Heisenberg. This is the main point (Lemmas~\ref{y:lem:void} and \ref{y:lem:price}).
+
+\subsection{Related work}
+Emery, Kivelson and Lin \cite{EKL} proposed that a lightly doped antiferromagnet separates into a phase without holes and one that is rich in holes, because of the exchange energy. That at large $U$ and zero temperature the second phase is a ferromagnet, and that the separation ends at the density $\delta_*(J,0)$, was argued by Visscher \cite{Visscher}, Ioffe and Larkin \cite{IoffeLarkin} and, for the square lattice with this formula, by Eisenberg, Berkovits, Huse and Altshuler \cite{EBHA}. For the ground states the separation is proved in \cite{J,K,M,N}, for positive temperature in \cite{R,U,W}, where one finds the history of the question. For the double-exchange model a separation on heating was predicted in mean-field theories by Arovas, G\'omez-Santos and Guinea \cite{Arovas} and by Pereira, Lopes dos Santos and Castro Neto \cite{Pereira}, see \cite{W}. For the Hubbard model at finite $U$ numerical studies with cluster methods on the square lattice find a transition of first order at positive temperature, for certain parameters \cite{MJM,Sordi}, in \cite{MJM} with an additional hopping between next nearest neighbors. Dynamical mean-field theory finds a separated ground state near half filling for small and intermediate $U$, and a ferromagnetic one for very large $U$ \cite{Zitzler}. The numerical studies of the $t$--$J$ model at small $J$ came to different conclusions, see \cite{K}. The regions of parallel spins around single carriers at positive temperature are known in the theory of magnetic semiconductors as temperature ferrons \cite{Krivoglaz,Kagan}. We do not know of an earlier prediction for the Hubbard model at finite $U$ that contains the lines $\delta_*(J,T)$ and $T_2(\delta,U)$.
+
+\medskip
+\noindent\textbf{Notation.} $C,c>0$ are constants that depend only on $d$, unless other parameters are given. They may change from line to line. The notation is the one of \cite{U,W}. Theorem~\ref{y:thm:main} is proved at the end of Section~\ref{y:sec:density}, and Theorem~\ref{y:thm:above} in Section~\ref{y:sec:above}.
+
+\section{The Hamiltonian without virtual pairs}\label{y:sec:setting}
+\subsection{Units}
+As in \cite{U,W} let
+\begin{equation}\label{y:eq:units}
+ J=\frac4U,\qquad\mathsf J=J+T,\qquad R=\mathsf J^{-1/(d+2)},\qquad\mathsf t=R^2T\le R^{-d},\qquad\frac1{\mathsf t}=\frac{(J+T)^{2/(d+2)}}T .
+\end{equation}
+Lengths are measured in units of $R$ and energies in units of $R^{-2}$. $\#Y$ is the number of the sites of a set $Y$, $\abs Y=R^{-d}\#Y$ its volume, $V=\abs\Lambda$, and $\#\partial Y$ the number of the bonds between $Y$ and its complement. We have $R^2\mathsf J=R^{-d}$, so $\mathsf t\,\#Y\le\abs Y$ and $R^2J\,\#Y\le\abs Y$. Let $\mathsf a=a(J,T)/\mathsf J\in[\frac12,d]$, let $\kappa$ and $\rho_*$ be defined by $L_d\,\kappa^{1+d/2}=\mathsf a$ and $\rho_*=(1+\frac d2)L_d\,\kappa^{d/2}$ as in \cite[(2.5)]{U}, $\delta_*=\rho_*R^{-d}$, and
+\begin{equation}\label{y:eq:D}
+ D=D_d\,\mathsf a^{2/(d+2)},\qquad\bar D=D_d\,d^{\,2/(d+2)}\ge D,\qquad\text{so}\quad\frac D{\mathsf t}=D_d\,\frac{a(J,T)^{2/(d+2)}}T .
+\end{equation}
+(The number $D$ has no index. With a set as an index, as in $D_\Lambda$, the letter denotes the number of the doubly occupied sites in this set.) By $\epsilon$ we denote numbers that go to zero for $U\to\infty$ and $T\to0$, uniformly in $J/T$ and in all other parameters except for the ones that have been fixed before. $\sh_x$ and $\sD_x$ are the projections onto the states in which $x$ is empty and doubly occupied, $q_x=\sh_x-\sD_x$ is the charge, and $h_Y$, $D_Y$, $q_Y$ are the sums over $Y$. $V_{0,xy}$ is the part of the hop on a bond that commutes with $\sD_x+\sD_y$, $\sT_{xy}=V_{0,xy}+\sh_x+\sh_y$, and $P_{xy}$ is the projection onto the singlet of two electrons at $x$ and $y$.
+
+\subsection{The transformation}
+Let $n_*$ be the integer part of $c_{\rm h}U(\log U)^{-3}$, where $0<c_{\rm h}\le1$ depends only on $d$ and is so small that the bounds in \cite{ADHH}, see \cite[(2.3), (2.4)]{L}, hold after $n+1$ factors for all $n\le n_*$. We use the transformation after $n+1$ factors, with
+\begin{equation}\label{y:eq:n}
+ n=\min\Big(\Big\lceil\frac{4(\bar D+3)}{\mathsf t}\Big\rceil,\ n_*\Big),\qquad\mathsf y=C_{\rm y}\Big(\Big(\frac23\Big)^n+e^{-U/(4T)}\Big),
+\end{equation}
+where the constant $C_{\rm y}$ is fixed in Lemma~\ref{y:lem:remove}. \emph{Besides the entropy of the contours, which has the claimed exponent, $\mathsf y$ will be our only error for a unit of volume that does not go to zero with $L\to\infty$ and $k\to\infty$.}
+\begin{lemma}[The transformation is stopped late]\label{y:lem:late}
+Let $U$ be large and $T$ small. There is a unitary operator $Y$ on the Fock space, which commutes with the number of the electrons and with translations, such that up to an operator with a norm that goes to zero as $L\to\infty$
+\begin{equation}\label{y:eq:H}
+ YHY^*=UD_\Lambda+\sum_{\langle x,y\rangle}\big(V_{0,xy}-JP_{xy}\big)+\sum_SZ_S+\sum_SW_S .
+\end{equation}
+The sets $S$ are connected, the operators $Z_S$ and $W_S$ act on the sites of $S$, they are even, self-adjoint and covariant under translations, and conserve the charge $q_S$, and
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item every $Z_S$ commutes with $D_S$, and so also with $h_S$, and with $k_R=R^{-1/(8d)}$
+\begin{equation}\label{y:eq:Z}
+ \sup_x\sum_{S\ni x}\big((\#S)^4+e^{k_R\#S}\big)\norm{Z_S}\le C\,\mathsf J,\qquad\sup_x\sum_{S\ni x}\norm{Z_S^0}\le\epsilon\,\mathsf J ,
+\end{equation}
+where $Z^0_S$ is the restriction of $Z_S$ to the states without a hole and without a doubly occupied site in $S$,
+\item $\displaystyle\sup_x\sum_{S\ni x}\norm{W_S}\le\mathsf w=\frac CU\Big(\frac23\Big)^n$,
+\item all results of \cite{U} hold with this operator in place of the one in \cite[Lemma~2.1]{U},
+\item if $T\ge T_{\min}(U)$, then $\mathsf y\le e^{-(\bar D+2)/\mathsf t}$, and if $T<T_{\min}(U)$, then $\mathsf y+e^{-1/\mathsf t}\le\exp(-c\,U(\log U)^{-3})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In \cite{ADHH} the Hamiltonian after the factors with the numbers $0,\dots,n$ is $UD_\Lambda+\widehat D_n+\widehat V_n$ for every $n\le n_*$, where the terms of $\widehat D_n$ commute with $D_S$, and in the norms $\lnorm A{\kappa}=\sup_x\sum_{S\ni x}e^{\kappa\#S}\norm{A_S}$
+\[
+ \lnorm{\widehat V_n}{\kappa_n}\le\frac CU\Big(\frac23\Big)^n,\qquad\Big\lVert\widehat D_n-V_0-\frac1U[V_+,V_-]\Big\rVert_{\kappa_n}\le\frac C{U^2},\qquad\kappa_n=\frac1{1+\log(n+1)} ,
+\]
+see the proof of \cite[Lemma~2.1]{U}. All terms conserve $q_S$. There $\frac1U[V_+,V_-]=-J\sum P_{xy}+\sum Z_S'$, where $Z_S'$ is zero for sets with more than three sites and on the states without a defect in $S$, commutes with $D_S$ and has $\norm{Z_S'}\le CJ$. We put $W=\widehat V_n$, and $Z$ is the sum of $Z'$ and the rest of $\widehat D_n$. This is \eqref{y:eq:H}, and (b).
+
+\emph{The size of $n$.} If $T\ge J$, then $\frac1{\mathsf t}=\mathsf J^{2/(d+2)}T^{-1}\le2R^d$. If $T<J$, then $n\le n_*\le U\le8R^{d+2}$. So $\kappa_n\ge\frac c{\log R}\ge k_R$ for large $R$. In both cases also $n\le CU$, because $\mathsf J\ge\frac4U$, and so $\kappa_n^{-4}\le C(\log U)^4$. Since $s^4\le24\kappa_n^{-4}e^{\kappa_ns}$, the rest of $\widehat D_n$ and $\widehat V_n$ satisfy
+\begin{equation}\label{y:eq:Z2}
+ \sup_x\sum_{S\ni x}\big((\#S)^4+e^{k_R\#S}\big)\norm{\cdot}\le C(\log U)^4\Big(\frac1{U^2}+\frac1U\Big(\frac23\Big)^n\Big)\le\frac{C(\log U)^4}U\,\mathsf J .
+\end{equation}
+For the last step we need $(\frac23)^n\le C\,\mathsf J$. This is true for $n=n_*$, because $\mathsf J\ge\frac4U$, and otherwise because $\frac1{\mathsf t}\ge R^d$ and $\mathsf J=R^{-d-2}$. With $\norm{Z'_S}\le CJ$ this is (a).
+
+(c) In \cite{U} the number $n$ is used only for \cite[Lemma~2.1]{U} and, at the end of the proof of \cite[Theorem~1.4]{U}, for the bound \cite[(2.2)]{M} on the generators of $Y$, which holds with the same constant for all $n\le n_*$. \cite[Lemma~2.1]{U} says that the Hamiltonian has the form \eqref{y:eq:H}, where $Z'$ has the properties above, and where all other terms satisfy the bound in (Z2) there with a number $\varepsilon\,\mathsf J$, and $\varepsilon\to0$ as $U\to\infty$. By \eqref{y:eq:Z2} this holds here with $\varepsilon=C(\log U)^4/U$.
+
+(d) If $T\ge T_{\min}(U)$ and $T\ge J$, then $\frac1{\mathsf t}\le CT^{-d/(d+2)}\le CU^{d/(d+2)}$, and if $T_{\min}(U)\le T<J$, then $\frac1{\mathsf t}\le CU^{-2/(d+2)}T_{\min}(U)^{-1}=\frac C{C_{\rm m}}U(\log U)^{-3}$. So for a large constant $C_{\rm m}$ and large $U$ the first number in \eqref{y:eq:n} is at most $n_*$. Since $4\log\frac32>1.6$, $(\frac23)^n\le e^{-1.6(\bar D+3)/\mathsf t}$. Moreover $\frac U{4T}\ge\frac{\bar D+3}{\mathsf t}$ for large $U$, because $\frac1{\mathsf t}\le\frac1T$. For large $R$ the factor $2C_{\rm y}$ is at most $e^{1/\mathsf t}$. If $T<T_{\min}(U)$, then $T<J$ and $\frac1{\mathsf t}\ge cU^{-2/(d+2)}T_{\min}(U)^{-1}\ge cU(\log U)^{-3}$, and $n$ has the same lower bound.
+\end{proof}
+\emph{So after this transformation no term creates pairs, up to an error that is smaller than the density of the holes that we want to know.}
+
+\subsection{States without doubly occupied sites}
+The transformation changes neither the free energy nor the charge. A \emph{state} is a density matrix that commutes with $q_\Lambda$, $S(f)$ is its entropy and $f_Y$ its restriction to $Y$. Let $f^\circ$ be the state that we get from $f$ if the places of the doubly occupied sites are measured and each of them is replaced by an electron with spin up. For a finite set $Y$ of sites let
+\[
+ \mathsf A(Y)=T\log\Tr\exp\Big(\frac1T\Big[\sum_{\langle x,y\rangle\subset Y}JP_{xy}-\sum_{S\subset Y}Z_S^0\Big]\Big),
+\]
+where the trace is over the states of the spins with one electron at every site of $Y$. This is minus the free energy of the spins on $Y$. Let $a_U(T)$ be the limit of $\mathsf A(\Lambda)/N$ for $L\to\infty$, and $\mathsf a_U=a_U(T)/\mathsf J$. (The limit exists: by \eqref{y:eq:Z} $\mathsf A$ is additive up to an error of $C\,\mathsf J$ for every bond at the surfaces, as in the proof of Lemma~\ref{y:lem:void}, and the norms of the $Z_S$ with $\#S\ge\frac L2$ go to zero.) By \eqref{y:eq:Z} $\abs{\mathsf a_U-\mathsf a}\le\epsilon$. \emph{This is the zero of the free energy: it contains all small terms, and not only the exchange.} For a state $f$ let
+\[
+ \cF^\mu_{\rm tot}(f)=R^2\langle YHY^*+2dq_\Lambda\rangle_f-\mu\langle q_\Lambda\rangle_f+\mathsf a_UV-\mathsf t\,S(f),
+\]
+and for a state $f$ without doubly occupied sites and a set $Y$ of sites
+\begin{equation}\label{y:eq:F}
+ \cF^\mu_Y(f)=R^2\Big[\sum_{\langle x,y\rangle\subset Y}\langle\sT_{xy}-JP_{xy}\rangle_f+\sum_{S\subset Y}\langle Z_S\rangle_f\Big]-\mu\langle h_Y\rangle_f+\mathsf a_U\abs Y-\mathsf t\,S(f_Y),\qquad\cF^\mu=\cF^\mu_\Lambda .
+\end{equation}
+\emph{This is the functional of an extended $t$--$J$ model.} For $Z=0$ it is the one of \cite[(2.2)]{W}.
+\begin{lemma}\label{y:lem:remove}
+If $\abs\mu\le2\kappa+1$, then for all states $f$
+\[
+ \cF^\mu_{\rm tot}(f)\ge\cF^\mu(f^\circ)+\tfrac12R^2U\,\langle D_\Lambda\rangle_f-\mathsf yV-o(1)V,
+\]
+and $\abs{\cF^\mu_{\rm tot}(f)-\cF^\mu(f)}\le\mathsf yV+o(1)V$ for all $\mu\in\R$ and all states without doubly occupied sites.
+\end{lemma}
+\begin{proof}
+The operator in Lemma~\ref{y:lem:late} whose norm goes to zero contributes $o(1)V$, and by Lemma~\ref{y:lem:late}(b) the operators $W_S$ contribute at most $R^2\mathsf wN=\mathsf wV/\mathsf J\le C(\frac23)^nV$. This is the second claim. Let $f'$ be the state after the measurement, that is, $f'=\sum_AP_AfP_A$ with the projections $P_A$ onto the states for which $A$ is the set of the doubly occupied sites. The hop $V_{0,xy}$ is the sum of a term that is zero if $\sD_x+\sD_y\ne0$ and of one with a norm of at most $C$ that is zero if $\sD_x+\sD_y=0$. $Z_S$ commutes with $D_S$. So it is the sum of a term that is zero if $D_S\ne0$ and of one with the norm $\norm{Z_S}$ that is zero if $D_S=0$. The first kind has the same mean value in $f$ and $f'$, and in $f^\circ$ up to the states with $\sD_x+\sD_y\ne0$ or $D_S\ne0$ in $f'$, and the same is true for the exchange and for $\sh_x+\sh_y$. So by \eqref{y:eq:Z} the energy without the term $UD_\Lambda$ changes by at most $C\langle D_\Lambda\rangle_f$ from $f$ to $f^\circ$. The number of the empty sites does not change, and $\langle q_\Lambda\rangle_f=\langle h_\Lambda\rangle_f-\langle D_\Lambda\rangle_f$.
+
+\emph{The entropy.} $S(f)\le S(f')$, and $S(f')$ is the entropy $H(A)$ of the random set $A$ plus the mean of the entropies of the states for given $A$. For given $A$ the replacement does not change the entropy, and the entropy is concave. So $S(f)\le S(f^\circ)+H(A)$, and $H(A)\le N\,s(\frac{\langle D_\Lambda\rangle}N)$ with $s(p)=-p\log p-(1-p)\log(1-p)$. The minimum over $p$ of $\frac U4R^2pN-\mathsf t\,s(p)N$ is $-\mathsf t N\log(1+e^{-U/(4T)})$, and $\mathsf tN\le V$. Since $\frac U4\ge C$ for large $U$, the claim follows, if $C_{\rm y}$ is large.
+\end{proof}
+\begin{lemma}[Regions without holes]\label{y:lem:void}
+If a state $f$ has neither holes nor doubly occupied sites in $Y$, then $\cF^\mu_Y(f)\ge-CR^{-d}\,\#\partial Y-o(1)\abs Y$ as $L\to\infty$, where $o(1)$ does not depend on $Y$ and $f$. Let $f_0$ be the state of the spins on $\Lambda$ for which $\mathsf A(\Lambda)$ is minus the free energy. Then $\cF^\mu_Y(f_0)\le CR^{-d}\,\#\partial Y+o(1)\abs Y$ for every $Y$, and $\cF^\mu(f_0)=o(1)V$.
+\end{lemma}
+\emph{There is no error for a unit of volume, although the additional terms have an unbounded range and are not zero without holes.}
+\begin{proof}
+A connected set $S$ that meets $Y$ and $\Lambda\setminus Y$ contains a site at one of the bonds in $\partial Y$. So by \eqref{y:eq:Z} the norms of the terms $Z_S^0$ and $-JP_{xy}$ that belong to such sets are together at most $C\,\mathsf J\,\#\partial Y$. We call this number $\mathsf r$. The function $X\mapsto T\log\Tr e^{X/T}$ changes by at most $\norm{X-X'}$ if $X$ is replaced by $X'$. So $\mathsf A(Y)+\mathsf A(\Lambda\setminus Y)\le\mathsf A(\Lambda)+\mathsf r$. We restrict $f_0$ to a set $Y'$. It is invariant under translations, because the operators $Z_S^0$ are covariant. So its entropy on $Y'$ is at least $\frac{\#Y'}N\,S(f_0)$ by the inequality of Shearer \cite[Lemma~2.1]{R}, and its energy on $Y'$ is $\frac{\#Y'}N$ times the one on $\Lambda$, up to the terms that belong to sets that meet $Y'$ and its complement. (We divide the mean value of every term into equal parts for the sites of its set.) So minus the free energy of $f_0$ on $Y'$ is at least $\frac{\#Y'}N\mathsf A(\Lambda)-\mathsf r$. For $Y'=Y$ this is the second claim, because $R^2N^{-1}\mathsf A(\Lambda)\,\#Y\to\mathsf a_U\abs Y$ and $R^2\,\mathsf J=R^{-d}$. For $Y'=\Lambda\setminus Y$ we get $\mathsf A(\Lambda\setminus Y)\ge\frac{\#(\Lambda\setminus Y)}N\mathsf A(\Lambda)-\mathsf r$, and so $\mathsf A(Y)\le\frac{\#Y}N\mathsf A(\Lambda)+2\mathsf r$. By the variational principle $\cF_Y^\mu(f)\ge\mathsf a_U\abs Y-R^2\mathsf A(Y)$, and this is the first claim.
+\end{proof}
+
+\subsection{The numbers from the companion paper}\label{y:sec:numbers}
+We use the numbers $b,w,\eta,M,s_1,\delta,n_0,\tau_0,\eta_1$ of \cite[Section~4.1]{U}, chosen in this order, the scales $\ell_j$, the side $L$ and the random set $I$ near a union $O$ of cubes as in \cite[Section~2]{W}. $b$ is a fixed small number that depends only on $d$. By \cite[Lemma~6.3, Corollary~6.4 and (6.5)]{U} and Lemma~\ref{y:lem:late}(c) there are numbers $\mu_L$ and $\phi_L$ with the properties (U1) to (U4) in \cite[Section~2]{W}, where (U1), (U2) and (U4) are now statements on $\cF_{\rm tot}^{\mu_L}$. In particular $\cF^{\mu_L}_{\rm tot}(f)\ge(\phi_L-o(1))V$ for all states, there is a state $\Phi^L$ with $\cF^{\mu_L}_{\rm tot}(\Phi^L)\le(\phi_L+o(1))V$ and at most the charge $50b\rho_*V$ in the mean, and $\mu_L\to\mu_{\rm c}$, where $\mu_{\rm c}$ is the slope of the affine part of the free energy. (In \cite{U} the zero of the free energy is $\mathsf a$ and not $\mathsf a_U$. If $\mathsf a$ is replaced by $\mathsf a_U$, both sides of all these inequalities change by the same multiple of $V$ or of $\abs I$, so only the number $\phi_L$ changes, by at most $\epsilon$.) Let
+\[
+ -\mathsf P_L(\mu)=V^{-1}\min_f\cF^\mu_{\rm tot}(f),\qquad\mathsf P=\lim_{L\to\infty}\mathsf P_L,\qquad\mathsf x_L=-\phi_L\to\mathsf x=\mathsf P(\mu_{\rm c}) .
+\]
+We have $\mathsf P(\mu)\ge-\mathsf y$ and $\mathsf x_L\ge-\mathsf y-o(1)$ by Lemmas~\ref{y:lem:remove} and \ref{y:lem:void}, and $\mathsf x_L\le C\eta_1+\epsilon$. For the region bound (U3) let $f$ be a state without doubly occupied sites. The operators $W_S$ with $S\subset I$ contribute at most $\mathsf yV$. So for such states and in the notation there
+\begin{equation}\label{y:eq:region}
+ \E\,\cF_I^{\mu_L}(f)\ge\phi_L\,\E\abs I-\Big(\frac Cw+Cb\Big)s_1^{d-1}n_O-\frac C{s_1}\sum_{Q\in\cQ_O}V_\emptyset(Q)-\frac{C_w}{s_1}\sum_{Q\in\cQ_O}\min\big(\gamma(Q),s_1^d\big)-\frac C{s_1^2}\,\mathfrak q-\mathsf yV .
+\end{equation}
+Let $[\rho_-,\rho_+]$ be the largest interval of charges in a unit of volume on which the free energy is affine with the slope $\mu_{\rm c}$, where negative charges are admitted too. So $\rho_-$ is the left derivative of $\mathsf P$ at $\mu_{\rm c}$, and by (U4) $\rho_-\le50b\rho_*$ and $\rho_+\ge(1-25b)\rho_*$. With $\mathsf f(\rho)=\sup_\mu(\mu\rho-\mathsf P(\mu))$ we have for the free energy per site
+\begin{equation}\label{y:eq:persite}
+ \mathsf f_{U,T}(\delta)=-a_U(T)-2d\,\delta+\mathsf J\,\mathsf f(R^d\delta) .
+\end{equation}
+\emph{The left end $\rho_-$ is not negative.} The transformation that exchanges electrons and missing electrons leaves the hopping unchanged for even $L$, and it maps $q_\Lambda$ to $-q_\Lambda$ and $D_\Lambda$ to $D_\Lambda+q_\Lambda$. So $\mathsf f_{U,T}(-\delta)=\mathsf f_{U,T}(\delta)+U\delta$, and the convex function $\mathsf f_{U,T}(\delta)+\frac U2\delta$ is even. So the slopes of $\mathsf f_{U,T}$ at negative $\delta$ are at most $-\frac U2$. But the slope of the affine part is $-2d+R^{-2}\mu_{\rm c}>-2d$. So $\delta_\pm=\rho_\pm R^{-d}$ are the numbers in Theorem~\ref{y:thm:main}.
+
+\section{The price of the labels}\label{y:sec:price}
+We use the labels and the leaves of \cite[Section~2]{W}. They are the ones of \cite[Section~3]{J} on the scales of \cite{M}. They depend only on the set $X$ of the places of the holes. A leaf $\lambda$ gives every cube of the side $s_1$ one of the kinds $\sfF$ (full), $\sfM$ (mixed), $\sfO$ (occupied) and $\sfV$ (void), $\sfN=\sfM\cup\sfO\cup\sfV$, and $\Pay$ is the number \cite[(2.5)]{W}. Every cube of $\sfN$ and all cubes at a distance of at most $M$ from it have been read, there is no hole in a void cube, and a cube of $\sfM\cup\sfO$ contributes at least $s_1^{-d}$ to $\Pay$. Let $\theta_\lambda$ be the factors of the leaves, $p_\lambda=\Tr\theta_\lambda f\theta_\lambda$ and $f_\lambda=p_\lambda^{-1}\theta_\lambda f\theta_\lambda$.
+
+For the $t$--$J$ model only the hops change $X$. Now the operators $Z_S$ do this too. For a node $\mathfrak n$ of the tree of the labels with the angle $\beta_{\mathfrak n}(X)$ let $\osc_S\beta_{\mathfrak n}(X)$ be the largest difference between two values of $\beta_{\mathfrak n}$ at configurations that agree with $X$ outside of $S$ and have the same number of points in $S$ as $X$. Since $Z_S$ conserves $h_S$, \cite[Lemma~3.3]{L} shows, as in \cite[Section~5]{M}, that the labels cost in addition to the price of the hops at most
+\begin{equation}\label{y:eq:nodeprice}
+ \mathsf p^Z_{\mathfrak n}(X)=2R^2\sum_S\norm{Z_S}\,\big(\osc_S\beta_{\mathfrak n}(X)\big)^2
+\end{equation}
+for each node, in the mean over the configurations at this node. \emph{If there is no hole in $S$, then $\osc_S\beta_{\mathfrak n}(X)=0$.}
+\begin{lemma}[The price of the additional terms]\label{y:lem:price}
+Let $c_4>0$, let $s_1$ be large depending on $b$, $M$ and $c_4$, and $R$ large depending on $b$, $c_4$ and $s_1$. All prices \eqref{y:eq:nodeprice} together are at most $\frac12c_4s_1^{d-1}\,\E\Pay+a_kV$, where $\E$ is the mean over the leaves and the configurations, and $a_k$ is the larger one of the numbers in \cite{J} and \cite{M}, as in \cite[Proposition~2.4]{W}. The number $R$ does not depend on $k$.
+\end{lemma}
+\begin{proof}
+Let $s=\#S$. If a set $S$ is met by the support of $\chi_B$ for a block $B$ of level $j$, and if the holes in $S$ are moved inside of $S$, then $u_B$ changes by at most
+\[
+ \delta_S=C\,\ell_j^{-d}\,s\,\min\Big(1,\frac s{s_1R}\Big),\qquad\text{and by at most }\frac{h_S}{\rho_*\ell_j^d} .
+\]
+
+\emph{(i) Blocks, the usual case.} Consider the node of $B$ with the labels $f$ and $n$. Its angle is a function of $u_B$ that is constant for $u_B\le1-2b$. So for $u_B(X)<\frac12$ and $\delta_S\le\frac14$ we have $\osc_S\beta=0$. For $u_B(X)\ge\frac12$, and for all $S$, we use the bound in the proof of \cite[Lemma~5.2]{M}. It says that the sum over $S$ is at most $CR^{-2}$ times the bound for the price of the hops at the same node. That proof uses only the first bound in \eqref{y:eq:Z}, which is there the sum of (Z1) and (Z2), and of the function $\alpha=\alpha_j^f$ only that $\abs{\alpha'}\le K_j\max(\alpha,\varepsilon_j)$ and $\varepsilon_j^2\ge e^{-K_j\gamma_j}$ with the numbers $K_j$ and $\varepsilon_j$ there. This is true here too, only the constants in the exponents are different. The bound for the price of the hops in \cite{M} has two parts. One is $Cs_1^{-2}\ell_j^{-d}K_j^2\sin^2\beta$. It belongs to the leaves in which $B$ does not have the label $f$, and by \cite[Lemma~3.3(a)]{J} these parts are together at most a small multiple of $s_1^{d-1}\Pay$. The other one is $a_j\ell_j^d$ with the number $a_j=Cs_1^{-2}\ell_j^{-2d}K_j^2\varepsilon_j^2$ of \cite{M}. In \cite[Lemma~3.3(b), (c)]{J} all blocks and cubes with $u_B\ge\frac12$ that are read are counted, and not only the ones in the windows, and the numbers $\gamma_{j+1}^{-1}a_j\ell_{j+1}$ have a small sum. So these parts are at most a small multiple of $s_1^{d-1}\Pay$ for $j<k$, and at most $a_kV$ for $j=k$. So for large $R$ this part of our price is at most $\frac18c_4s_1^{d-1}\Pay+\frac12a_kV$ in the mean.
+
+\emph{(ii) Blocks with few holes, long sets.} Let $u_B(X)<\frac12$ and $\delta_S>\frac14$. Then $s\ge R^{1/2}$ for large $s_1$, and if $\osc_S\beta\ne0$, there are at least $\frac14\rho_*\ell_j^d$ holes in $S$, so $s\ge c\,\ell_j^d$. For $m=0,1,\dots$ let $B^{(m)}$ be the union of all blocks of level $j$ at a distance of at most $2^m$ blocks from $B$, and let $m(S)$ be the smallest $m$ with $S\subset B^{(m)}$. Since $S$ is connected and meets the support of $\chi_B$, for $m(S)=m$
+\[
+ s\ge s(m,j)=\max\big(R^{1/2},\ c\,\ell_j^d,\ c\,2^m\ell_jR\,\one(m\ge1)\big) .
+\]
+There is a hole in $B^{(m)}$. So one of the cubes of $B^{(m)}$ is not void. $B$ contains also a cube of $\sfN$: since $u_B<\frac12$, the label $f$ has the amplitude zero, so $B$ is not deep in this leaf, and $u_B$ is the mean of the numbers $u_Q$ of its cubes, so it would be at least $1-2b$ if all these cubes belonged to $\sfF$. If $B^{(m)}$ contains a cube of $\sfM\cup\sfO$, its part of $\Pay$ is at least $s_1^{-d}$. Otherwise $B^{(m)}$ contains cubes of $\sfF$ and cubes of $\sfV$, and no others, so it contains two neighbors of these two kinds, and its part of $\Pay$ is at least one. \emph{So such sets $S$ occur only near contours.} By \eqref{y:eq:Z} the sets $S$ with $m(S)=m$ cost for the node of $B$ at most
+\[
+ 2R^2\,\frac{\pi^2}4\,C(\ell_jR)^d\,\mathsf J\,e^{-k_Rs(m,j)}\,\one\big(\Pay_{B^{(m)}}\ge s_1^{-d}\big)\le C\,s_1^d\,\ell_j^d\,e^{-k_Rs(m,j)}\,\Pay_{B^{(m)}} .
+\]
+A cube belongs to at most $C2^{md}$ of the sets $B^{(m)}$ of one level. So all of this together is at most $C\,s_1^d\,\Pay$ times
+\[
+ \sum_{j,m}2^{md}\,\ell_j^d\,e^{-k_Rs(m,j)}\le\sum_{j,m}C\,s(m,j)^d\,e^{-k_Rs(m,j)}\le e^{-R^{1/4}} ,
+\]
+because $k_RR^{1/2}\ge R^{3/8}$, and because $\ell_j\ge s_1^{10^{j-1}}$, so that there are at most $C(\log R)^2$ pairs $(m,j)$ with $s(m,j)\le R^2$, and the sum over the others converges faster than a geometric series. This does not depend on $k$.
+
+\emph{(iii) The finer labels of the cubes.} Their angles are functions of $n_Q$ or $u_Q$ with a Lipschitz constant $C_b$, and the last one, which decides between low and high, jumps at $u_Q=\frac32$, so for a mixed cube it changes only if $u_Q$ changes by more than $\frac12$. They are read only for cubes $Q$ of $\sfN$. Let $S$ contain a hole and meet the support of $\chi_Q$. If $s\le R^{1/2}$, then $n_Q$ changes by at most $Cs^2/(s_1R)$, and there is a hole in $Q$ or in a neighbor of $Q$. As in part (iii) of the proof of \cite[Proposition~3.4]{J} the part of $\Pay$ that belongs to $Q$, to its neighbors and to pairs of them is at least $s_1^{-d}$. These sets $S$ cost at most $2R^2\cdot C(s_1R)^d\,\mathsf J\cdot C_b(s_1R)^{-2}=C_{b,s_1}R^{-2}$. The sets with $s>R^{1/2}$ are treated as in (ii) with $j=1$. So all of this is at most $\epsilon\,\Pay$.
+\end{proof}
+\begin{proposition}\label{y:prop:chain}
+Let $c_4>0$, let $s_1$ be large depending on $b$, $M$ and $c_4$, and $R$ large depending on $b$, $c_4$ and $s_1$. For all $k$, all $\abs\mu\le2\kappa+1$ and all states $f$ without doubly occupied sites
+\[
+ \cF^\mu(f)\ge\sum_\lambda p_\lambda\Big[\cF^\mu(f_\lambda)-c_4s_1^{d-1}\langle\Pay\rangle_{f_\lambda}+\mathsf t\log p_\lambda\Big]-2a_kV .
+\]
+\end{proposition}
+\begin{proof}
+This is \cite[Proposition~2.4]{W} with $\frac12c_4$ in place of $c_4$ for the hops, together with Lemma~\ref{y:lem:price}. The exchange and the operators $Z^0_S$ commute with the labels on the states without a hole in $S$, and the leaf is a record, so $S(f)\le\sum p_\lambda S(f_\lambda)-\sum p_\lambda\log p_\lambda$.
+\end{proof}
+
+\section{The free energy of a leaf and the pressure}\label{y:sec:leaf}
+Let $\mathsf c_1$, $C_1$, $m_0=\lceil C_1s_1\rceil$ be the numbers in \cite[Section~7]{W}. An \emph{island} is a connected set of at most $m_0$ occupied cubes whose other neighbors are void. $\nu$ is the number of the islands of a leaf, and $\Pay_0$ is $\Pay$ without the term $s_1^{-d}$ for the cubes in islands. So $\Pay_0\le\Pay\le\Pay_0+s_1^{-d}m_0\,\nu$.
+\begin{lemma}[An island]\label{y:lem:island}
+Let $s_1$, $n_1$ and $0<\zeta\le1$ be given, and let $R$ be large depending on them. Let $K$ be an island, or any connected union of at most $m_0$ cubes, and let $f$ be a state without doubly occupied sites for which there are always at least one and at most $n_1$ holes in $K$ and never a hole at a site outside of $K$ next to $K$. Then
+\[
+ \cF_K'(f)=R^2\Big[\sum_{\langle x,y\rangle\cap K\ne\emptyset}\langle\sT_{xy}\rangle-J\sum_{\langle x,y\rangle\subset K}\langle P_{xy}\rangle+\sum_{S\subset K}\langle Z_S\rangle\Big]-\kappa\,\langle h_K\rangle+\mathsf a_U\abs K-\mathsf t\,S(f_K)
+\]
+is at least $D-\zeta$.
+\end{lemma}
+\begin{proof}
+For $Z=0$ and $\mathsf a$ in place of $\mathsf a_U$ this is \cite[Lemma~7.1]{W} with $\frac\zeta2$ in place of $\zeta$. There are at most $n_1$ holes in $K$. Since $Z_S$ commutes with $h_S$, it is the sum of an operator that is zero on the states with a hole in $S$ and of one that is zero on the states without a hole in $S$. By \eqref{y:eq:Z} the first ones contribute at most $\epsilon\abs K$ and the second ones at most $CR^2\,\mathsf J\,n_1=Cn_1R^{-d}$, and $\abs{\mathsf a_U-\mathsf a}\abs K\le\epsilon\abs K$. The volume of $K$ is at most $m_0s_1^d$.
+\end{proof}
+\begin{proposition}[Leaf]\label{y:prop:leaf}
+Let $0<\zeta\le1$, let $s_1$ be large, and $R$ large depending on $s_1$ and $\zeta$. For every leaf, every $k$ and every state $f$ without doubly occupied sites on the support of the leaf
+\[
+ \cF^{\mu_L}(f)\ge-\mathsf x_L\big(V-s_1^d\,\#\sfN\big)+\mathsf c_1s_1^{d-1}\langle\Pay_0\rangle_f+(D-\zeta)\,\nu-\mathsf yV-o(1)V\qquad(L\to\infty) .
+\]
+For a fixed $k$ the $o(1)$ is uniform in the leaves and in $f$.
+\end{proposition}
+\begin{proof}
+We go through the proofs of \cite[Propositions~3.1 and 7.2]{W}. There the torus is divided into a random set $I$, which consists of cubes of $\sfF$ and is far from $\sfN$, and its complement $E$, and $E$ into the set $\sY$ of the cubes at a distance of at most one from cubes that are not void, and the rest.
+
+\emph{The islands} are removed first. For the state $f'$, which is the product of the restriction of $f$ to the complement of all islands and of the equilibrium states of the spins on the islands, that is, the ones that belong to $\mathsf A(K)$,
+\[
+ \cF^{\mu_L}(f)\ge\cF^{\mu_L}(f')+\sum_K\cF'_K(f)-\epsilon\,\nu .
+\]
+In fact, the terms with $S\subset K$ for an island $K$ are contained in $\cF_K'(f)$, and for $f'$ in the free energy of the spins on $K$. If $S$ meets an island $K$ and $S\not\subset K$, then $S$ contains a site at the surface of $K$. By \eqref{y:eq:Z} all such terms together, for $f$ and for $f'$, are at most $CR^2\,\mathsf J\,\#\partial K\le C_{s_1}R^{-1}$ for each island. The other terms are the same for $f$ and $f'$. The free energy of the spins on $K$ in $f'$ does not depend on $L$. So we can use Lemma~\ref{y:lem:void} on tori whose side goes to infinity, and it is at most $CR^{-d}\,\#\partial K\le C_{s_1}R^{-1}$ too, without the term $o(1)\abs K$. So Lemma~\ref{y:lem:island} gives $(D-\frac\zeta2)\,\nu$, where the change from $\mu_L$ to $\kappa$ costs at most $\epsilon\,n_1$ for each island, because $\abs{\mu_{\rm c}-\kappa}\le\epsilon$. (This is shown as in \cite{W}: $\mathsf P(\kappa)\le\epsilon$ by \cite[Proposition~3.1]{U}, and $\mathsf x\le\epsilon$ is shown in the second part of the proof of Theorem~\ref{y:thm:pressure}, which does not use the present proposition. In place of $\mathsf x\ge0$ we have $\mathsf x\ge-\mathsf y$.)
+
+\emph{The region $I$.} The estimate of the number of the holes in $I$ in \cite{W} concerns only the labels. So \eqref{y:eq:region} gives \cite[(3.2)]{W} with the additional error $\mathsf yV$. (In \cite{W} $\mathsf x_L\ge-o(1)$ is used, when $\E\abs I$ is replaced by $V-s_1^d\,\#\sfN$. Here $\mathsf x_L\ge-\mathsf y-o(1)$. So for $\mathsf x_L<0$ this step costs in addition at most $(\mathsf y+o(1))\,CM^ds_1^d\,\langle\Pay_0\rangle_f$, and this is contained in a small part of the gain, because $\mathsf y\le\epsilon$.)
+
+\emph{The sets $S$ that meet two regions.} A connected set $S$ that meets $I$ and $E$, or $E\cap\sY$ and $E\setminus\sY$, contains a site at the surface between them. So all these terms cost at most $CR^2\,\mathsf J$ for each bond of these surfaces, that is, at most $\epsilon\,s_1^{d-1}$ for each cube at these surfaces. This is the same bound that is used in \cite{W} for the exchange at these places.
+
+\emph{The region without holes.} By Lemma~\ref{y:lem:void} the set $E\setminus\sY$ contributes at least $-o(1)V$, up to $CR^{-d}$ for every bond at its surface. \emph{This is the same as in \cite{W}: no error for a unit of volume.}
+
+\emph{The region $E\cap\sY$.} By \eqref{y:eq:Z} the operators $Z_S$ with $S\subset E\cap\sY$ cost at most $\epsilon\abs{E\cap\sY}+CR^{-d}\,\langle h_{E\cap\sY}\rangle$, and $\abs{\mathsf a_U-\mathsf a}\le\epsilon$. This is contained in the error $\epsilon\,s_1^d\sum_{Q\in\cS_1}(1+\langle u_Q\rangle)$ of \cite[(3.3)]{W}, because $\sY$ consists of cubes that are not void and of their neighbors. So we have \cite[(3.3)]{W} word for word. \emph{After this step neither the temperature, nor the exchange, nor the operators $Z_S$ occur any more.} The rest of both proofs in \cite{W} concerns only the kinetic energy and the number of the holes.
+\end{proof}
+Let $\bar D$ be as in \eqref{y:eq:D}. In this and the next section $s_1$ depends on $\zeta$, and so do all numbers that are chosen after it.
+\begin{theorem}[The pressure at the transition]\label{y:thm:pressure}
+For every small $\zeta>0$ there are $U_\zeta$ and $T_\zeta$, such that for $U\ge U_\zeta$ and $0<T\le T_\zeta$, for all $k$ and all states $f$ without doubly occupied sites
+\begin{equation}\label{y:eq:main}
+ \cF^{\mu_L}(f)\ge-\mathsf x_LV+\mathsf x_Ls_1^d\,\E\#\sfN+\tfrac12\mathsf c_1s_1^{d-1}\,\E\Pay_0+\zeta\,\E\nu-\big(\mathsf X_\zeta+\mathsf y+2a_k+o(1)\big)V,\qquad\mathsf X_\zeta=e^{-(D-4\zeta)/\mathsf t} ,
+\end{equation}
+where $\E$ is the mean over the leaves and the configurations. Moreover $\mathsf x=\mathsf P(\mu_{\rm c})\le C\,(\mathsf X_\zeta+\mathsf y)$.
+\end{theorem}
+\begin{proof}
+We use Proposition~\ref{y:prop:chain} with $c_4=\min(\frac14\mathsf c_1,\frac\zeta{2C_1})$ and Proposition~\ref{y:prop:leaf} as in Step 1 of the proof of \cite[Theorem~7.4]{W}. The number of the leaves is estimated by \cite[Proposition~7.3]{W}. It concerns only the labels, and it needs only $\frac1{\mathsf t}\ge R^d$. This gives \eqref{y:eq:main}. Now let $f=(\Phi^L)^\circ$. By Lemma~\ref{y:lem:remove} $\cF^{\mu_L}(f)\le(-\mathsf x_L+\mathsf y+o(1))V$. By (U1) and the same lemma $\cF^{\mu_L}(f)\ge(-\mathsf x_L-\mathsf y-o(1))V$, and so $\frac12R^2U\langle D_\Lambda\rangle\le(2\mathsf y+o(1))V$ in $\Phi^L$. So $f$ has at most $60b\rho_*V$ holes, and $\sfF$ has in the mean at most the volume $\frac12V$, as in the proof of \cite[Theorem~5.1]{W}. So $\frac12\mathsf x_L\le\mathsf X_\zeta+2\mathsf y+2a_k+o(1)$ if $\mathsf x_L\ge0$, and we let $L\to\infty$ and then $k\to\infty$.
+
+\emph{A weaker bound without islands.} The proof of Proposition~\ref{y:prop:leaf} without the step on the islands gives the bound of \cite[Proposition~3.1]{W} with the additional error $\mathsf yV$, that is, with $\Pay$ in place of $\Pay_0$ and without $\nu$. It does not use that $\mu_{\rm c}$ is close to $\kappa$. As in the proof of \cite[Theorem~5.1]{W} it follows that $\mathsf x\le C(e^{-c/\mathsf t}+\mathsf y)\le\epsilon$. This was used in the proof of Proposition~\ref{y:prop:leaf}.
+\end{proof}
+
+\section{The density of the phase with few holes}\label{y:sec:density}
+\begin{proposition}[Upper bound]\label{y:prop:upper}
+For every small $\zeta>0$ there is $\mathsf m_0$ such that for $U\ge U_\zeta$, $0<T\le T_\zeta$ and every number $\mathsf m\ge\mathsf m_0$
+\[
+ \rho_-\le C_\zeta\,\mathsf m^{200}\,\big(\mathsf X_\zeta+\mathsf y\big)+e^{-\mathsf m} .
+\]
+\end{proposition}
+\begin{proof}
+We follow \cite[Section~6]{W}. \emph{The new point is that the labels of \cite{M,U}, which are used for the large blocks, count the charges, and the labels of Section~\ref{y:sec:price} count the holes. The difference is the number of the doubly occupied sites.} It is very small, but the number of the levels goes to infinity, so it may not be multiplied by this number.
+
+\emph{Step 1, the state.} We consider the states of the infinite system that are invariant under translations and under the gauge transformations. The operators in \eqref{y:eq:H} belong to potentials on $\Z^d$ with $\sup_x\sum_{S\ni x}\norm\cdot<\infty$, so the free energy per site is defined, and the variational principle and all other facts in Step 1 of the proof in \cite{W} hold, with the charge in place of the number of the holes. So there is an equilibrium state $\omega$ at $\mu_{\rm c}$ with the charge density $\rho_-$, which is an extreme point of the set of all these states. For the blocks $B$ of level $j$ let $N_B=\sum_x\chi_B(x)^2q_x$ and $u_B=N_B/(\rho_*\ell_j^d)$. The commutator of the mean charge of a large box with a local operator goes to zero, so as in \cite{W}
+\begin{equation}\label{y:eq:ergodic}
+ \omega\big(\abs{u_B-\rho_-/\rho_*}\big)\to0\qquad(j\to\infty) .
+\end{equation}
+Let $\omega_\Lambda$ be its restriction to a box, regarded as a state on the torus. As in \cite{W} $\cF_{\rm tot}^{\mu_L}(\omega_\Lambda)\le(-\mathsf x_L+o(1))V$. By Lemma~\ref{y:lem:remove} and \eqref{y:eq:main} for $f=\omega_\Lambda^\circ$, since $\mathsf x_L\ge-\mathsf y-o(1)$,
+\begin{equation}\label{y:eq:small}
+ \E\Pay+R^2U\,\langle D_\Lambda\rangle\le C_\zeta\,\big(\mathsf X_\zeta+\mathsf y+a_k+o(1)\big)V .
+\end{equation}
+$\Pay$ belongs here to the leaves of Section~\ref{y:sec:price} with $k$ levels. The places of the holes have the same law in $\omega_\Lambda$ and $\omega_\Lambda^\circ$. Since $\omega$ is invariant under translations, $V^{-1}\langle D_\Lambda\rangle$ depends neither on $L$ nor on $k$. We let first $L\to\infty$ and then $k\to\infty$, and get $\langle D_\Lambda\rangle\le C_\zeta(\mathsf X_\zeta+\mathsf y)V$.
+
+\emph{Step 2, large blocks.} For the labels of \cite{M} with $j$ levels, which are functions of the numbers $u_B$ of the charges, \cite[Proposition~6.1 and Corollary~6.4]{U} hold for the Hubbard model at finite $U$. So \cite[(6.4)]{W} holds, and with the same proof
+\begin{equation}\label{y:eq:pj}
+ \mathsf p_j\le\eta_j=C\ell_{j+1}^d\big(a_j+\mathsf t\,\delta_j(\mathsf K'/\mathsf t)\big),
+\end{equation}
+where $\mathsf p_j$ is the probability in $\omega$ that a block $B'$ of level $j+1$ has $u_{B'}<\frac12$ and contains a block $B$ of level $j$ with $u_B\ge\frac12$. Let $j_1$ be the smallest number with $\ell_{j_1}\ge\mathsf m^2$. So $\ell_{j_1}\le\mathsf m^{200}$. As in \cite{W} the sum of $(j+1)\eta_j$ over $j\ge j_1$ is at most $e^{-\mathsf m^{3/2}}$ for large $\mathsf m$. (There $\mathsf m=\frac1{\mathsf t}$. The estimate uses only $\mathsf t\le1$ and that $\mathsf m$ is large depending on $\zeta$: $a_j\le Ce^{-\ell_j/6}$, and the exponent in $\delta_j$ is at least $c\,\gamma_j\ell_j\ge\ell_j^{7/8}\ge\mathsf m^{3/2}\ell_j^{1/8}$.)
+
+\emph{Step 3, exceptional blocks.} Let $k>j_1$. A block of level $k$ is called \emph{low}, if $u_B<\frac12$. Let $\mathsf B$ be the set of the blocks of the levels $j_1\le j<k$ that lie in a low block of level $k$ and have $u_B\ge\frac12$. As in \cite{W} all of them together have in the mean at most the volume $(e^{-\mathsf m^{3/2}}+o(1))V$, and the charge in them is at most $(Ce^{-\mathsf m^{3/2}}+o(1))V$. Let $\mathsf C$ be the set of the blocks $B'$ of the levels $j_1\le j\le k$ that lie in a low block of level $k$ and satisfy
+\begin{equation}\label{y:eq:C}
+ u_{B'}<\tfrac12\qquad\text{and}\qquad\sum_x\chi_{B'}(x)^2\,\sD_x\ge\tfrac14\rho_*\abs{B'} .
+\end{equation}
+The number of the holes in a block, with the weight $\chi_{B'}^2$, is the charge in it plus the number of the doubly occupied sites. In a block of $\mathsf B$ the charge is positive, and in a block of $\mathsf C$ it is by \eqref{y:eq:C} at most twice the number of the doubly occupied sites. Now we take only the \emph{maximal} blocks of $\mathsf B\cup\mathsf C$. \emph{They are disjoint, for all levels together.} Their sides are at least $\ell_{j_1}$, and this is large compared with $s_1$. Since $\chi_{B'}$ is zero at a distance of more than $s_1$ from $B'$, every site belongs to the supports of at most $C$ of these functions. So the blocks of $\mathsf B$ and $\mathsf C$ contain together in the mean at most
+\[
+ \big(Ce^{-\mathsf m^{3/2}}+o(1)\big)V+C\,\langle D_\Lambda\rangle
+\]
+holes, \emph{and this bound does not grow with $k$.}
+
+\emph{Step 4, the other blocks.} Let $B$ be a block of level $j_1$ that lies in a low block of level $k$ and is not contained in a block of $\mathsf B$ or $\mathsf C$. Consider a leaf of Section~\ref{y:sec:price} with $k$ levels. If $B$ were contained in a deep block $B_i$ of this leaf of a level $i\ge j_1$, the holes in $B_i$ would have at least the number $(1-2b)\rho_*\abs{B_i}$. But $u_{B_i}<\frac12$, because $B_i$ does not belong to $\mathsf B$, or because $i=k$. So $B_i$ would satisfy \eqref{y:eq:C} and belong to $\mathsf C$. So $B$ consists of deep blocks of lower levels, of cubes of $\sfF$ that have been read, and of cubes of $\sfN$. The number of the holes in $B$ is less than $(\frac12+\frac14)\rho_*\abs B$, because $B$ itself does not satisfy \eqref{y:eq:C}. So for small $b$ the first two kinds have at most the part $\frac45$ of the volume of $B$. From here on the proof is the one of Step 4 in \cite{W}: by the relative isoperimetric inequality the holes in all these blocks $B$ together are in the mean at most
+\[
+ C_\zeta\,\ell_{j_1}\,\E\Pay\le C_\zeta\,\mathsf m^{200}\big(\mathsf X_\zeta+\mathsf y+a_k+o(1)\big)V,\qquad C_\zeta\,\mathsf m^{200}a_k\le C_\zeta\,\mathsf m^{200}e^{-\mathsf m^2/6}\le e^{-\mathsf m^{3/2}} .
+\]
+
+\emph{Step 5, the end.} So for every $k>j_1$ the holes in the low blocks of level $k$ have in the mean at most the number $\big(C_\zeta\mathsf m^{200}(\mathsf X_\zeta+\mathsf y)+Ce^{-\mathsf m^{3/2}}+o(1)\big)V$. The charge in a block is at most the number of its holes. We let $L\to\infty$ and get an upper bound for $\omega(u_B\,\one(u_B<\frac12))$ for a block $B$ of level $k$. Since $\rho_-/\rho_*\le50b<\frac14$, we have $u_B\le2\abs{u_B-\rho_-/\rho_*}$ for $u_B\ge\frac12$. So by \eqref{y:eq:ergodic} $\omega(u_B\,\one(u_B\ge\frac12))\to0$ as $k\to\infty$. The sum is $\rho_-/\rho_*$.
+\end{proof}
+
+\begin{proposition}[Lower bound]\label{y:prop:lower}
+For every small $\zeta>0$, $U\ge U_\zeta$ and $T_{\min}(U)\le T\le T_\zeta$ we have $\mathsf x\ge e^{-(D+3\zeta)/\mathsf t}$ and $\rho_-\ge e^{-(D+4\zeta)/\mathsf t}$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{y:lem:late}(d) $\mathsf y\le e^{-(\bar D+2)/\mathsf t}$. \emph{The pressure at $\mu_{\rm c}$.} We take the state $f$ in Step 3 of the proof of \cite[Theorem~7.4]{W}, for the Hamiltonian \eqref{y:eq:H}: boxes of a fixed side $M_1$, each chosen with the probability $p$, in every chosen box a state $\Psi$ of $n$ holes on a set $\Omega_R$ with $e_n-\kappa n=D$, and outside of these sets the restriction of the state $f_0$ of Lemma~\ref{y:lem:void}. It has no doubly occupied sites. In comparison with \cite{W} there are the operators $Z_S$ in addition. The sets $S$ that meet one of the sets $\Omega_R$ cost at most $\epsilon\,\abs{\Omega_R}+Cn R^{-d}+C_{M_1}R^{-1}\le\epsilon$ for each chosen box, by \eqref{y:eq:Z} and as in Lemma~\ref{y:lem:void}, and the other ones are contained in the free energy of $f_0$. The change from $\kappa$ to $\mu_{\rm c}$ costs at most $\epsilon\,n$ for each chosen box. So with the volume $v_R$ of a box
+\[
+ v_R\,V^{-1}\cF^{\mu_{\rm c}}(f)\le p\,(D+2\zeta)-\mathsf t\,s(p)+o(1) .
+\]
+With the best $p$ and Lemma~\ref{y:lem:remove} $\mathsf x\ge c_\zeta\,\mathsf t\,e^{-(D+2\zeta)/\mathsf t}-\mathsf y\ge e^{-(D+3\zeta)/\mathsf t}$ for small $\mathsf t$.
+
+\emph{The pressure below the transition.} Let $\eta'=8\zeta\le1$. For every state $f$ Lemma~\ref{y:lem:remove} gives $\cF_{\rm tot}^{\mu_L-\eta'}(f)\ge\cF^{\mu_L-\eta'}(f^\circ)-(\mathsf y+o(1))V$. For states without doubly occupied sites $\cF^{\mu_L-\eta'}=\cF^{\mu_L}+\eta'\langle h_\Lambda\rangle$, and with Propositions~\ref{y:prop:chain} and \ref{y:prop:leaf} Step 4 of the proof of \cite[Theorem~7.4]{W} holds word for word, with the additional error $2\mathsf yV$. It uses $\mathsf x_L\le\frac12\rho_*\eta'$, the number of the holes in the islands and in $\sfF$, and the number of the leaves. So $\mathsf P(\mu_{\rm c}-8\zeta)\le e^{-(D+5\zeta)/\mathsf t}$ for small $\mathsf t$. Since $\mathsf P$ is convex, $8\zeta\,\rho_-\ge\mathsf P(\mu_{\rm c})-\mathsf P(\mu_{\rm c}-8\zeta)\ge e^{-(D+3\zeta)/\mathsf t}-e^{-(D+5\zeta)/\mathsf t}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{y:thm:main}]
+By \cite[Theorem~1.1]{U} for $\nu=\frac14$ there is a largest interval $[\delta_-,\delta_+]$, and it lies in $[0,\frac54\delta_*]$. The same theorem for $\nu=\min(\zeta,\frac14)$ gives (a). (b) We have $\delta_-=\rho_-R^{-d}$. Let $\zeta'\le\frac1{16}D_d$ be a small part of $\zeta$, which depends on $d$. If $T\ge T_{\min}(U)$, then $\mathsf y\le e^{-(\bar D+2)/\mathsf t}\le\mathsf X_{\zeta'}$, and Proposition~\ref{y:prop:upper} with $\mathsf m=(\bar D+2)/\mathsf t$ gives $\rho_-\le e^{-(D-5\zeta')/\mathsf t}$ for small $\mathsf t$. If $U\ge U_\zeta$ and $T\le T_\zeta$, then $R$ is large and $\mathsf t\le R^{-d}$ is small, and $\mathsf t\log R\to0$. With Proposition~\ref{y:prop:lower} and \eqref{y:eq:D} this is (b), since $\frac{a(J,T)^{2/(d+2)}}T$ is $\frac1{\mathsf t}$ times a number between $\frac12$ and $d$. (c) If $T<T_{\min}(U)$, then $\mathsf X_{\zeta'}+\mathsf y\le\exp(-cU(\log U)^{-3})$ by Lemma~\ref{y:lem:late}(d), with another constant $c$ that depends only on $d$, because $D-4\zeta'\ge\frac14D_d$. We use Proposition~\ref{y:prop:upper} with $\mathsf m=U$, and for $U\ge U_\zeta$ the factor $C_{\zeta'}\,U^{200}$ only makes $c$ smaller, by a factor that depends only on $d$.
+
+(d) $\mathsf f$ is convex and affine on $[\rho_-,\rho_+]$ with the slope $\mu_{\rm c}$. So $\mathsf f(\rho)\le\mathsf f(0)+\mu_{\rm c}\rho$ for $0\le\rho\le\rho_+$. On the other hand $\mathsf f(\rho)\ge\mu_{\rm c}\rho-\mathsf x$ and $\mathsf f(0)=\sup_\mu(-\mathsf P(\mu))\le\mathsf y$, since $\mathsf P\ge-\mathsf y$. So the number in (d) is by \eqref{y:eq:persite} between $0$ and $\mathsf J\,(\mathsf x+\mathsf y)$, and $\mathsf J\le1$. The bound for $\mathsf x$ is in Theorem~\ref{y:thm:pressure}.
+\end{proof}
+
+\section{Densities above $\delta_*$}\label{y:sec:above}
+\begin{proof}[Proof of Theorem~\ref{y:thm:above}]
+We follow \cite[Section~8]{W}. No contours are needed, and errors for a unit of volume are allowed if they are small. Let $\widehat R=\delta^{-1/d}$, lengths in units of $\widehat R$ and energies in units of $\widehat R^{-2}$, so the wanted density of the holes is one. Let $\widehat{\mathsf J}=\widehat R^{-d-2}=\delta^{1+2/d}$ and $\widehat{\mathsf a}=a(J,T)/\widehat{\mathsf J}$. From $\delta\ge(1+\nu)\delta_*$ we get as in \cite[(8.2)]{W}
+\[
+ \widehat{\mathsf a}\le\mathsf p\,(1+\nu)^{-1-2/d},\qquad J+T\le2a(J,T)\le C\,\widehat{\mathsf J} .
+\]
+
+\emph{The transformation.} Here an error for a unit of volume is allowed. So we use the transformation of \cite[Lemma~2.1]{U}, with $\widehat{\mathsf J}$ and $\widehat R$ in place of $\mathsf J$ and $R$: we stop at the smallest $n$ with $(\frac23)^n\le\widehat{\mathsf J}$. The proof needs only that $\widehat R$ is large, that $\frac1U\le C\,\widehat{\mathsf J}$, and that $\widehat R\le CU$. The first one is true for $\delta\le\delta_0$, and the other ones follow from $J\le C\,\widehat{\mathsf J}$. In particular $U$ is large and $T$ is small. The additional terms are here the operators $Z_S'$, which are zero on the states without a defect in $S$ and have at most the norm $CJ$, and a rest $Z_S''$ with $\sup_x\sum_{S\ni x}\norm{Z_S''}\le\epsilon\,\widehat{\mathsf J}$, where $\epsilon\to0$ as $\delta_0\to0$. Since $\langle h_\Lambda\rangle=\langle q_\Lambda\rangle+\langle D_\Lambda\rangle$, together they cost at most $\epsilon\,(V+\langle D_\Lambda\rangle)$ in a state with a charge of at most $2V$.
+
+\emph{The state.} Let $f_{\rm eq}$ be the equilibrium state with $N-h$ electrons and $f=Yf_{\rm eq}Y^*$. With the units and the number $\mu_1$ of \cite[Section~8]{W} let
+\[
+ \widehat\cF(f)=\widehat R^2\langle YHY^*+2dq_\Lambda\rangle_f-\mu_1\langle q_\Lambda\rangle_f+\widehat{\mathsf a}V-\widehat{\mathsf t}\,S(f) ,
+\]
+and let $\widehat\cF_{tJ}$ be the functional there, for the states without doubly occupied sites and without the operators $Z_S$. So $f$ minimizes $\widehat\cF$ among the states with the charge $h$. We have $\langle q_\Lambda\rangle=\langle h_\Lambda\rangle-\langle D_\Lambda\rangle$, and as in the proof of Lemma~\ref{y:lem:remove}
+\[
+ \widehat\cF(f)\ge\widehat\cF_{tJ}(f^\circ)+\tfrac12\widehat R^2U\,\langle D_\Lambda\rangle_f-\epsilon V .
+\]
+The state with parallel spins and free holes in the proof of \cite[Lemma~8.1]{W} has no doubly occupied sites, and the operators $Z_S$ cost at most $\epsilon V$ in it. So the upper bound there holds for $\widehat\cF(f)$, and with it for $\widehat\cF_{tJ}(f^\circ)$, up to $\epsilon V$. The state $f^\circ$ has in the mean $h+\langle D_\Lambda\rangle_f$ holes, so $\widehat\cF_{tJ}(f^\circ)\ge-C\,(V+\langle D_\Lambda\rangle_f)$, because the kinetic energy is not negative and the exchange and the entropy are at most $CV$. This gives $\langle D_\Lambda\rangle_f\le\frac C{\widehat R^2U}V\le\epsilon V$. The number of the empty sites is not fixed in $f^\circ$. But the lower bound in \cite{W} uses only the upper bound and the mean number of the holes. So we have \cite[(8.3)]{W} for $f^\circ$.
+
+\emph{The windows.} The rest of the proof of \cite[Theorem~1.2]{W} is a statement on the state $f^\circ$, which is invariant under translations. So the event in the theorem has for $f^\circ$ a probability of at least $1-\frac\zeta2$, with the accuracy $\frac\zeta2$. The mean number of the doubly occupied sites of $f$ in $W$ is at most $C(\widehat R^2U)^{-1}\abs W\le\epsilon$ for fixed $w$. So with a probability of at least $1-\epsilon$ there are none, and the charge and the total spin of $W$ have the same joint law in $f$ and $f^\circ$, up to $\epsilon$. The way back to $f_{\rm eq}$ is Step 6 in the proof of \cite[Theorem~1.4]{U}: $Y$ changes the charge of $W$ and the three components of its spin by operators with a norm of at most $\frac CU(w\widehat R)^{d-1}\le\epsilon$, because $U\ge c\,\widehat R^{d+2}$. The numbers are chosen in the order $\nu$, $\zeta$, $w$, then the auxiliary numbers of \cite[Section~8]{W}, then $\eta_0$, and at last $\delta_0$. $L_0$ depends also on $\delta$, $U$ and $T$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{ADHH} D. Abanin, W. De Roeck, W. W. Ho and F. Huveneers, A rigorous theory of many-body prethermalization for periodically driven and closed quantum systems, Comm. Math. Phys. \textbf{354} (2017), 809--827.
+\bibitem{Arovas} D. P. Arovas, G. G\'omez-Santos and F. Guinea, Phase separation in double-exchange systems, Phys. Rev. B \textbf{59} (1999), 13569--13572.
+\bibitem{EBHA} E. Eisenberg, R. Berkovits, D. A. Huse and B. L. Altshuler, Breakdown of the Nagaoka phase in the two-dimensional $t$--$J$ model, Phys. Rev. B \textbf{65} (2002), 134437.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{J} D. Goel, Light doping splits the 3D $t$-$J$ model into hole-free and hole-rich phases at every fixed weak exchange, preprint, December 2026, doi:10.5281/zenodo.25595349.
+\bibitem{K} D. Goel, Light doping splits the square-lattice $t$-$J$ model into hole-free and hole-rich phases at every fixed weak exchange, preprint, December 2026, doi:10.5281/zenodo.25595403.
+\bibitem{L} D. Goel, Light doping splits the Hubbard model at every fixed strong repulsion $U$ into two phases, up to energies smaller than every power of $1/U$, preprint, December 2026, doi:10.5281/zenodo.25595529.
+\bibitem{M} D. Goel, Light doping splits the Hubbard model into hole-poor and hole-rich phases at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25595982.
+\bibitem{N} D. Goel, Light doping splits the Hubbard model into an undoped phase and a hole-rich phase at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25599281.
+\bibitem{P} D. Goel, Weak Coulomb repulsion breaks the hole-rich phase of the lightly doped, strongly repulsive Hubbard model into nearly round droplets of nearly one size, preprint, December 2026, doi:10.5281/zenodo.25602600.
+\bibitem{R} D. Goel, Light doping splits the Hubbard model into two phases at small positive temperature at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25603588.
+\bibitem{Q} D. Goel, Weak Coulomb repulsion turns the phase separation of the strongly repulsive Hubbard model into intermediate-scale patterns at every density between the two phases, preprint, December 2026, doi:10.5281/zenodo.25603732.
+\bibitem{T} D. Goel, Weak Coulomb repulsion turns the phase separation of the strongly repulsive Hubbard model into patterns that survive at small positive temperature, preprint, December 2026, doi:10.5281/zenodo.25605801.
+\bibitem{U} D. Goel, Near half filling, the motion of the holes separates the strongly repulsive Hubbard model into two phases at low positive temperature, even at infinite repulsion, preprint, December 2026, doi:10.5281/zenodo.25606440.
+\bibitem{W} D. Goel, Heating first separates the lightly doped Hubbard model at infinite repulsion into two phases, then dissolves the hole-rich one, preprint, December 2026, doi:10.5281/zenodo.25607654.
+\bibitem{IoffeLarkin} L. B. Ioffe and A. I. Larkin, Two-dimensional Hubbard model with strong electron repulsion, Phys. Rev. B \textbf{37} (1988), 5730--5737.
+\bibitem{Kagan} M. Yu. Kagan, K. I. Kugel and A. L. Rakhmanov, Electronic phase separation: recent progress in the old problem, Phys. Rep. \textbf{916} (2021), 1--105.
+\bibitem{Krivoglaz} M. A. Krivoglaz, Fluctuon states of electrons, Sov. Phys. Usp. \textbf{16} (1974), 856--877.
+\bibitem{MJM} A. Macridin, M. Jarrell and Th. Maier, Phase separation in the Hubbard model using the dynamical cluster approximation, Phys. Rev. B \textbf{74} (2006), 085104.
+\bibitem{Pereira} V. M. Pereira, J. M. B. Lopes dos Santos and A. H. Castro Neto, Double exchange model at low densities: magnetic polarons and Coulomb suppressed phase separation, arXiv:0804.3094 (2008).
+\bibitem{Sordi} G. Sordi, K. Haule and A.-M. S. Tremblay, Mott physics and first-order transition between two metals in the normal-state phase diagram of the two-dimensional Hubbard model, Phys. Rev. B \textbf{84} (2011), 075161.
+\bibitem{Visscher} P. B. Visscher, Phase separation instability in the Hubbard model, Phys. Rev. B \textbf{10} (1974), 943--945.
+\bibitem{Zitzler} R. Zitzler, Th. Pruschke and R. Bulla, Magnetism and phase separation in the ground state of the Hubbard model, Eur. Phys. J. B \textbf{27} (2002), 473--481.
+\end{thebibliography}
+\end{document}
